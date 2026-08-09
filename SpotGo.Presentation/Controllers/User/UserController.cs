@@ -1,0 +1,37 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using MediatR;
+using SpotGo.Application.Users.Commands.RegisterUser;
+using SpotGo.Application.Users.Commands.LoginUser;
+using SpotGo.Presentation.Controllers.Profile;
+
+namespace SpotGo.Presentation.Controllers.User
+{
+    [ApiController]
+    [Route("api/users")]
+    public sealed class UserController : ControllerBase
+    {
+        private readonly ISender _sender;
+
+        public UserController(ISender sender)
+        {
+            _sender = sender;
+        }
+
+        [HttpPost("register")]
+        public async Task<IActionResult> RegisterUser([FromBody] RegisterUserCommand command, CancellationToken ct)
+        {
+            var userId = await _sender.Send(command, ct);
+
+            return CreatedAtAction(nameof(ProfileController.GetProfile), "Profile", new { userId }, new { Id = userId });
+        }
+
+
+        [HttpPost("login")]
+        public async Task<IActionResult> LoginUser([FromBody] LoginUserCommand command, CancellationToken ct)
+        {
+            var response = await _sender.Send(command, ct);
+
+            return Ok(response); 
+        }
+    }
+}
