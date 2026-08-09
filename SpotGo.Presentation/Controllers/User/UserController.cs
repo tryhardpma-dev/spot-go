@@ -3,6 +3,7 @@ using MediatR;
 using SpotGo.Application.Users.Commands.RegisterUser;
 using SpotGo.Application.Users.Commands.LoginUser;
 using SpotGo.Presentation.Controllers.Profile;
+using SpotGo.Application.Users.Commands.UpdateEmail;
 
 namespace SpotGo.Presentation.Controllers.User
 {
@@ -31,7 +32,15 @@ namespace SpotGo.Presentation.Controllers.User
         {
             var response = await _sender.Send(command, ct);
 
-            return Ok(response); 
+            return Ok(response);
         }
+
+        [HttpPatch("{userId}/change-email")]
+        public async Task<IActionResult> UpdateEmail(Guid userId, [FromBody] UpdateEmailRequest request, CancellationToken ct)
+        {
+            var command = new UpdateEmailCommand(userId, request.email);
+            await _sender.Send(command, ct);
+            return NoContent();
+		}
     }
 }
