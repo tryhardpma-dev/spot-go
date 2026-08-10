@@ -4,6 +4,7 @@ using SpotGo.Application.Users.Commands.RegisterUser;
 using SpotGo.Application.Users.Commands.LoginUser;
 using SpotGo.Presentation.Controllers.Profile;
 using SpotGo.Application.Users.Commands.UpdateEmail;
+using SpotGo.Application.Users.Commands.UpdatePassword;
 
 namespace SpotGo.Presentation.Controllers.User
 {
@@ -42,5 +43,13 @@ namespace SpotGo.Presentation.Controllers.User
             await _sender.Send(command, ct);
             return NoContent();
 		}
+
+        [HttpPatch("{userId}/change-password")]
+        public async Task<IActionResult> UpdatePassword(Guid userId, [FromBody] UpdatePasswordRequest request, CancellationToken ct)
+        {
+            var command = new UpdatePasswordCommmand(userId, request.password);
+            await _sender.Send(command, ct);
+            return NoContent();
+        }
     }
 }
