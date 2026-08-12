@@ -25,7 +25,7 @@ namespace SpotGo.Application.Users.Commands.LoginUser
 
         public async Task<LoginUserResponse> Handle(LoginUserCommand request, CancellationToken ct)
         {
-            User? user = await _userRepository.FindUserByEmail(request.email, ct);
+            User? user = await _userRepository.FindUserByEmailAsync(request.email, ct);
 
             if (user == null) throw new InvalidCredentialsException("Invalid email or password");
 

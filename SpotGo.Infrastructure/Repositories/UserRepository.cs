@@ -29,12 +29,18 @@ namespace SpotGo.Infrastructure.Repositories
             await _dbContext.Users.AddAsync(user, ct);
         }
 
-        public async Task<User?> FindUserByEmail(string email, CancellationToken ct)
+        public async Task<User?> FindUserByEmailAsync(string email, CancellationToken ct)
         {
             var emailVo = Email.Create(email).Value;
             var user = await _dbContext.Users.FirstOrDefaultAsync(e => e.Email == emailVo, ct);
 
             return user;
         }
+
+        public async Task<User?> GetTrackedUserByIdAsync(Guid userId, CancellationToken ct)
+        {
+            return await _dbContext.Users.FirstOrDefaultAsync(u => u.Id == userId, ct);
+		}
+
     }
 }

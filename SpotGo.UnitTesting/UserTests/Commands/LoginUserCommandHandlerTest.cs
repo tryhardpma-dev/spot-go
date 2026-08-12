@@ -48,7 +48,7 @@ namespace SpotGo.UnitTesting.UserTests.Commands
             string expectedToken = "generated_jwt_token_string";
 
             _userRepositoryMock
-                .Setup(x => x.FindUserByEmail(command.email, It.IsAny<CancellationToken>()))
+                .Setup(x => x.FindUserByEmailAsync(command.email, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(user.Value);
 
             _passwordHasherMock
@@ -74,7 +74,7 @@ namespace SpotGo.UnitTesting.UserTests.Commands
             var command = new LoginUserCommand("unknown@gmail.com", "somePassword");
 
             _userRepositoryMock
-                .Setup(x => x.FindUserByEmail(command.email, It.IsAny<CancellationToken>()))
+                .Setup(x => x.FindUserByEmailAsync(command.email, It.IsAny<CancellationToken>()))
                 .ReturnsAsync((User?)null);
 
             Func<Task> act = async () => await _handler.Handle(command, CancellationToken.None);
@@ -98,7 +98,7 @@ namespace SpotGo.UnitTesting.UserTests.Commands
             var command = new LoginUserCommand("valid@gmail.com", "invalidpassword");
 
             _userRepositoryMock
-                .Setup(x => x.FindUserByEmail(command.email, It.IsAny<CancellationToken>()))
+                .Setup(x => x.FindUserByEmailAsync(command.email, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(user.Value);
 
             _passwordHasherMock

@@ -8,7 +8,7 @@ namespace SpotGo.Application.Common.Interfaces
     {
         Task<bool> IsEmailUniqueAsync(string email, CancellationToken ct);
         Task AddUserAsync(User user, CancellationToken ct);
-
-        Task<User?> FindUserByEmail(string email, CancellationToken ct);
+        Task<User?> FindUserByEmailAsync(string email, CancellationToken ct);
+        Task<User?> GetTrackedUserByIdAsync(Guid userId, CancellationToken ct);
     }
 }
