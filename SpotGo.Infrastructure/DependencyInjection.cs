@@ -26,6 +26,8 @@ namespace SpotGo.Infrastructure
             services.AddSingleton<IPasswordHasher, PasswordHasher>();
             services.AddScoped<IProfileRepository, ProfileRepository>();
 
+            
+
             return services;
         }
     }
