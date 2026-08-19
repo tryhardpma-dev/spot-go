@@ -24,7 +24,7 @@ namespace SpotGo.Presentation.Controllers.User
         {
             var userId = await _sender.Send(command, ct);
 
-            return CreatedAtAction(nameof(ProfileController.GetProfile), "Profile", new { userId }, new { Id = userId });
+            return Ok(new { id = userId });
         }
 
 
@@ -36,17 +36,19 @@ namespace SpotGo.Presentation.Controllers.User
             return Ok(response);
         }
 
-        [HttpPatch("{userId}/change-email")]
-        public async Task<IActionResult> UpdateEmail(Guid userId, [FromBody] UpdateEmailRequest request, CancellationToken ct)
+        [HttpPatch("me/change-email")]
+        public async Task<IActionResult> UpdateEmail([FromBody] UpdateEmailRequest request, CancellationToken ct)
         {
+            var userId = this.GetUserIdFromClaims();
             var command = new UpdateEmailCommand(userId, request.email);
             await _sender.Send(command, ct);
             return NoContent();
 		}
 
-        [HttpPatch("{userId}/change-password")]
-        public async Task<IActionResult> UpdatePassword(Guid userId, [FromBody] UpdatePasswordRequest request, CancellationToken ct)
+        [HttpPatch("me/change-password")]
+        public async Task<IActionResult> UpdatePassword([FromBody] UpdatePasswordRequest request, CancellationToken ct)
         {
+            var userId = this.GetUserIdFromClaims();
             var command = new UpdatePasswordCommmand(userId, request.password);
             await _sender.Send(command, ct);
             return NoContent();
