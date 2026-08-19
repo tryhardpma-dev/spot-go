@@ -75,7 +75,7 @@ namespace SpotGo.Domain.Gatherings
 
             //evet coming soon
 
-            return Result.Success("Join request have been sending success");
+            return Result.Success();
         }
 
         public Result AcceptJoinRequest(Guid requestId, Guid currentUserId)
@@ -101,7 +101,7 @@ namespace SpotGo.Domain.Gatherings
             _members.Add(new GatheringMember(request.UserId));
             AddDomainEvent(new GatheringJoinRequestAcceptedEvent(Id, request.UserId));
 
-            return Result.Success("Join request accepted successfully.");
+            return Result.Success();
         }
 
         public Result RejectJoinRequest(Guid requestId, Guid currentUserId)
@@ -125,7 +125,34 @@ namespace SpotGo.Domain.Gatherings
             request.Reject();
             AddDomainEvent(new GatheringJoinRequestRejectedEvent(Id, request.UserId));
 
-            return Result.Success("Join request rejected successfully.");
+            return Result.Success();
+        }
+
+        public Result CancelGathering(Guid userId)
+        {
+            if (userId != CreatorId)
+                return Result.Failure("Only the creator of the gathering can cancel it.");
+
+            if (Status == GatheringStatus.Cancelled)
+                return Result.Success();
+
+            Status = GatheringStatus.Cancelled;
+            //todo event coming soon
+            return Result.Success();
+        }
+
+        public Result UpdateGatheringDetails(Guid userId, Title title, Description description, Capacity capacity, GeoPosition geoPosition, DateTimeRange gatheringPeriod)
+        {
+            if(userId != CreatorId)
+            {
+                return Result.Failure("Only the creator of the gathering can update its details.");
+            }
+            Title = title;
+            Description = description;
+            Capacity = capacity;
+            GeoPosition = geoPosition;
+            GatheringPeriod = gatheringPeriod;
+            return Result.Success();
         }
     }
 }

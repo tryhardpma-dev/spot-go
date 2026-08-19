@@ -13,7 +13,7 @@ namespace SpotGo.Domain.Gatherings
 
         protected JoinRequest() { }
 
-        internal JoinRequest(Guid userId, Note note)
+        public JoinRequest(Guid userId, Note note)
         {
             UserId = userId;
             Note = note;
@@ -21,8 +21,8 @@ namespace SpotGo.Domain.Gatherings
             Status = JoinRequestStatus.Pending;
         }
 
-        internal void Accept() => Status = JoinRequestStatus.Accepted;
-        internal void Reject() => Status = JoinRequestStatus.Rejected;
+        public void Accept() => Status = JoinRequestStatus.Accepted;
+        public void Reject() => Status = JoinRequestStatus.Rejected;
 
     }
 }
