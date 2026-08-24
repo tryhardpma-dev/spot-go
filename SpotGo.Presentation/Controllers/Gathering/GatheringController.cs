@@ -18,8 +18,6 @@ namespace SpotGo.Presentation.Controllers.Gathering
             _sender = sender;
         }
     
-
-
         [HttpGet("{gatheringId}")]
         public async Task<ActionResult> GetGathering([FromRoute] Guid gatheringId, CancellationToken ct)
         {
