@@ -30,6 +30,10 @@ namespace SpotGo.Application.Gatherings.Commands.CreateGathering
             RuleFor(g => g.EndDate)
                 .NotEmpty().WithMessage("End date is required.")
                 .GreaterThan(g => g.StartDate).WithMessage("End date must be after the start date.");
+
+            RuleFor(g => g.Capacity)
+                .NotEmpty().WithMessage("Capacity is required")
+                .LessThanOrEqualTo(0).WithMessage("Capacity must be greater than zero");
         }
     }
 }

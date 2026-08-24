@@ -23,10 +23,10 @@ namespace SpotGo.Application.Gatherings.Commands.UpdateDescriptionById
             if (gathering == null) throw new GatheringNotFoundException("Gathering is not found");
 
             var description = Description.Create(command.description);
-            if (description.IsFailure) throw new DomainValidationException("Title cannot be null");
+            if (description.IsFailure) throw new DomainValidationException("Description cannot be null");
 
-            var updatedTitle = gathering.UpdateDescription(command.userId, description.Value);
-            if (updatedTitle.IsFailure) throw new DomainValidationException("New title is not valid");
+            var updatedDescription = gathering.UpdateDescription(command.userId, description.Value);
+            if (updatedDescription.IsFailure) throw new DomainValidationException("New description is not valid");
 
             await _unitOfWork.SaveChangesAsync(ct);
         }
