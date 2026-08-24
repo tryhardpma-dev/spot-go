@@ -2,6 +2,8 @@
 using MediatR;
 using SpotGo.Application.Gatherings.Queries.GetGatheringById;
 using SpotGo.Application.Gatherings.Commands.CreateGathering;
+using SpotGo.Application.Gatherings.Commands.UpdateTitleById;
+using SpotGo.Application.Gatherings.Commands.UpdateDescriptionById;
 
 namespace SpotGo.Presentation.Controllers.Gathering
 {
@@ -30,10 +32,38 @@ namespace SpotGo.Presentation.Controllers.Gathering
         [HttpPost("create")]
         public async Task<IActionResult> CreateGathering([FromBody] CreateGatheringRequest request, CancellationToken ct)
         {
-            var creatorId = this.
-            var gatheringId = await _sender.Send(request, ct);
-            return CreatedAtAction(nameof(Gathering), "Gathering", new { gatheringId }, new { Id = gatheringId });
+            var creatorId = this.GetUserIdFromClaims();
+            var command = new CreateGatheringCommand(creatorId,
+                                                       request.Title,
+                                                       request.Description,
+                                                       request.Capacity,
+                                                       request.Longitude,
+                                                       request.Latitude,
+                                                       request.StartDate,
+                                                       request.EndDate);
 
+            var gatheringId = await _sender.Send(command, ct);
+            return CreatedAtAction(nameof(Gathering), "Gathering", new { gatheringId }, new { Id = gatheringId });
+        }
+
+        [HttpPatch("me/{gatheringId}/title")]
+        public async Task<IActionResult> UpdateTitle(Guid gatheringId, [FromBody] UpdateTitleRequest request, CancellationToken ct)
+        {
+            var userId = this.GetUserIdFromClaims();
+            var command = new UpdateTitleCommand(userId, gatheringId, request.Title);
+
+            await _sender.Send(command, ct);
+            return NoContent();
+        }
+
+        [HttpPatch("me/{gatheringId}/description")]
+        public async Task<IActionResult> UpdateDescription(Guid gatheringId, [FromBody] UpdateDescriptionRequest request, CancellationToken ct)
+        {
+            var userId = this.GetUserIdFromClaims();
+            var command = new UpdateDescriptionCommand(userId, gatheringId, request.Description);
+
+            await _sender.Send(command, ct);
+            return NoContent();
         }
     }
 } 

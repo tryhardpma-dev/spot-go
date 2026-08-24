@@ -7,7 +7,7 @@ using SpotGo.Domain.Gatherings;
 
 namespace SpotGo.Application.Gatherings.Commands.CreateGathering
 {
-    public sealed class CreateGatheringHandler : IRequestHandler<CreateGatheringRequest, Guid>
+    public sealed class CreateGatheringHandler : IRequestHandler<CreateGatheringCommand, Guid>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IGatheringRepository _gatheringRepository;
@@ -18,7 +18,7 @@ namespace SpotGo.Application.Gatherings.Commands.CreateGathering
             _gatheringRepository = gatheringRepository;
         }
 
-        public async Task<Guid> Handle(CreateGatheringRequest command, CancellationToken ct)
+        public async Task<Guid> Handle(CreateGatheringCommand command, CancellationToken ct)
         {
             var title = EnsureSuccess(Title.Create(command.Title));
             var description = EnsureSuccess(Description.Create(command.Description));

@@ -20,6 +20,12 @@ namespace SpotGo.Infrastructure.Repositories
                 .FirstOrDefaultAsync(g => g.Id == gatheringId, ct);
         }
 
+        public async Task<Gathering?> GetTrackedGatheringByIdAsync(Guid gatheringId, CancellationToken ct)
+        {
+            return await _dbcontext.Gatherings
+                .FirstOrDefaultAsync(g => g.Id == gatheringId, ct);
+        }
+
         public async Task AddGatheringAsync(Gathering gathering, CancellationToken ct)
         {
             await _dbcontext.Gatherings.AddAsync(gathering, ct);

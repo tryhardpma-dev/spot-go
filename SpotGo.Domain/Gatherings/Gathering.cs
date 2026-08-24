@@ -141,18 +141,75 @@ namespace SpotGo.Domain.Gatherings
             return Result.Success();
         }
 
-        public Result UpdateGatheringDetails(Guid userId, Title title, Description description, Capacity capacity, GeoPosition geoPosition, DateTimeRange gatheringPeriod)
+        public Result UpdateTitle(Guid userId, Title title)
         {
-            if(userId != CreatorId)
-            {
-                return Result.Failure("Only the creator of the gathering can update its details.");
-            }
+            if (userId != CreatorId)
+                return Result.Failure("Only the creator can update the title.");
+            if (title is null)
+                return Result.Failure("Title cannot be null.");
+            if (Title == title)
+                return Result.Success();
+
             Title = title;
-            Description = description;
-            Capacity = capacity;
-            GeoPosition = geoPosition;
-            GatheringPeriod = gatheringPeriod;
+        
             return Result.Success();
         }
+
+        public Result UpdateDescription(Guid userId, Description description)
+        {
+            if (userId != CreatorId)
+                return Result.Failure("Only the creator can update the description.");
+            if (description is null)
+                return Result.Failure("Description cannot be null.");
+            if (Description == description)
+                return Result.Success();
+
+            Description = description;
+           
+            return Result.Success();
+        }
+
+        public Result UpdateCapacity(Guid userId, Capacity capacity)
+        {
+            if (userId != CreatorId)
+                return Result.Failure("Only the creator can update the capacity.");
+            if (capacity is null)
+                return Result.Failure("Capacity cannot be null.");
+            if (Capacity == capacity)
+                return Result.Success();
+
+            Capacity = capacity;
+        
+            return Result.Success();
+        }
+
+        public Result UpdateGeoPosition(Guid userId, GeoPosition geoPosition)
+        {
+            if (userId != CreatorId)
+                return Result.Failure("Only the creator can update the location.");
+            if (geoPosition is null)
+                return Result.Failure("GeoPosition cannot be null.");
+            if (GeoPosition == geoPosition)
+                return Result.Success();
+
+            GeoPosition = geoPosition;
+            //todo event
+            return Result.Success();
+        }
+
+        public Result UpdateGatheringPeriod(Guid userId, DateTimeRange gatheringPeriod)
+        {
+            if (userId != CreatorId)
+                return Result.Failure("Only the creator can update the gathering period.");
+            if (gatheringPeriod is null)
+                return Result.Failure("GatheringPeriod cannot be null.");
+            if (GatheringPeriod == gatheringPeriod)
+                return Result.Success();
+
+            GatheringPeriod = gatheringPeriod;
+            // Todo event
+            return Result.Success();
+        }
+
     }
 }

@@ -25,7 +25,7 @@ namespace SpotGo.Infrastructure
             services.AddSingleton<IJwtProvider, JwtService>();
             services.AddSingleton<IPasswordHasher, PasswordHasher>();
             services.AddScoped<IProfileRepository, ProfileRepository>();
-
+            services.AddScoped<IGatheringRepository, GatheringRepository>();
             
 
             return services;
