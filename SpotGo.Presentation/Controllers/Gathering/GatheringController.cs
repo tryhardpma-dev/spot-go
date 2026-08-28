@@ -6,6 +6,7 @@ using SpotGo.Application.Gatherings.Commands.UpdateTitleById;
 using SpotGo.Application.Gatherings.Commands.UpdateDescriptionById;
 using SpotGo.Application.Gatherings.Commands.UpdateGeoPositionById;
 using SpotGo.Application.Gatherings.Commands.UpdateCapacityById;
+using SpotGo.Application.Gatherings.Commands.UpdateTimeRangeById;
 
 namespace SpotGo.Presentation.Controllers.Gathering
 {
@@ -81,6 +82,16 @@ namespace SpotGo.Presentation.Controllers.Gathering
         {
             var userId = this.GetUserIdFromClaims();
             var command = new UpdateCapacityCommand(userId, gatheringId, request.capacity);
+
+            await _sender.Send(command, ct);
+            return NoContent();
+        }
+
+        [HttpPatch("me/{gatheringId}/time-range")]
+        public async Task<IActionResult> UpdateTimeRange(Guid gatheringId, [FromBody] UpdateTimeRangeRequest request, CancellationToken ct)
+        {
+            var userId = this.GetUserIdFromClaims();
+            var command = new UpdateTimeRangeCommand(userId, gatheringId, request.start, request.end);
 
             await _sender.Send(command, ct);
             return NoContent();
