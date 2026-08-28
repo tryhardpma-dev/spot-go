@@ -5,6 +5,7 @@ using SpotGo.Application.Gatherings.Commands.CreateGathering;
 using SpotGo.Application.Gatherings.Commands.UpdateTitleById;
 using SpotGo.Application.Gatherings.Commands.UpdateDescriptionById;
 using SpotGo.Application.Gatherings.Commands.UpdateGeoPositionById;
+using SpotGo.Application.Gatherings.Commands.UpdateCapacityById;
 
 namespace SpotGo.Presentation.Controllers.Gathering
 {
@@ -70,6 +71,16 @@ namespace SpotGo.Presentation.Controllers.Gathering
         {
             var userId = this.GetUserIdFromClaims();
             var command = new UpdateGeoPositionCommand(userId, gatheringId, request.latitude, request.longitude);
+
+            await _sender.Send(command, ct);
+            return NoContent();
+        }
+
+        [HttpPatch("me/{gatheringId}/capacity")]
+        public async Task<IActionResult> UpdateCapacity(Guid gatheringId, [FromBody] UpdateCapacityRequest request, CancellationToken ct)
+        {
+            var userId = this.GetUserIdFromClaims();
+            var command = new UpdateCapacityCommand(userId, gatheringId, request.capacity);
 
             await _sender.Send(command, ct);
             return NoContent();

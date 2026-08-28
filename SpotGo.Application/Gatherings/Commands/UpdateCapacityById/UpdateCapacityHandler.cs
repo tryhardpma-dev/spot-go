@@ -20,7 +20,7 @@ namespace SpotGo.Application.Gatherings.Commands.UpdateCapacityById
         public async Task Handle(UpdateCapacityCommand command, CancellationToken ct)
         {
             var gathering = await _gatheringRepository.GetTrackedGatheringByIdAsync(command.gatheringId, ct);
-            if (gathering == null) throw new GatheringNotFoundException("Gathering is not found");
+            if (gathering is null) throw new GatheringNotFoundException("Gathering is not found");
 
             var capacity = Capacity.Create(command.capacity);
             if (capacity.IsFailure) throw new DomainValidationException("Capacity cannot be null");
