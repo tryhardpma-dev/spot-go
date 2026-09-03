@@ -96,5 +96,14 @@ namespace SpotGo.Presentation.Controllers.Gathering
             await _sender.Send(command, ct);
             return NoContent();
         }
+
+        [HttpPatch("me/{gatheringId}/cancel")]
+        public async Task<IActionResult> CancelGathering(Guid gatheringId, CancellationToken ct)
+        {
+            var userId = this.GetUserIdFromClaims();
+            var command = new UpdateStatusCommand(userId, gatheringId);
+            await _sender.Send(command, ct);
+            return NoContent();
+        }
     }
 } 
